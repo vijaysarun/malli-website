@@ -535,9 +535,9 @@ html{background:#0d1118; color-scheme:dark}
     <span class="br-mark hmark" aria-hidden="true"></span>
     <h1 class="wm"><span class="br-word" role="img" aria-label="malli"></span></h1>
     <span class="br-tag" role="img" aria-label="Wine, dine, gather"></span>
-    <p class="tag">Indian Dining, Reimagined.</p>
+    <p class="tag tag-sm">Indian, Reimagined</p>
     <div class="cd" id="cd" aria-live="off">
-      <p class="cd-eb"><span class="cd-pre" hidden></span><span class="cd-dot" aria-hidden="true" hidden></span><span>Monday, December 14 &middot; 6 PM</span></p>
+      <p class="cd-eb"><span class="cd-pre" hidden></span><span class="cd-dot" aria-hidden="true" hidden></span><span>Opening Monday, December 14</span></p>
       <div class="cd-row" role="timer" aria-label="Time until Malli opens">
         <div><b id="cd-d">0</b><small>Days</small></div><i aria-hidden="true">:</i>
         <div><b id="cd-h">00</b><small>Hours</small></div><i aria-hidden="true">:</i>
@@ -1516,4 +1516,9 @@ img.venue{width:100%; height:100%; object-fit:cover; object-position:center 40%;
   tick();
 })();
 </script>
+<style>
+/* hero tagline: small spaced serif capitals in gold */
+.hero .tag.tag-sm{font:500 clamp(.82rem,1.05vw,1rem)/1.2 var(--serif) !important; letter-spacing:.28em !important; text-transform:uppercase; color:var(--gold-soft) !important; margin-top:.9rem}
+@media(max-width:700px){ .hero .tag.tag-sm{font-size:.82rem !important; letter-spacing:.24em !important} }
+</style>
 </body></html>
