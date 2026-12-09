@@ -1,6 +1,6 @@
 # Malli Website
 
-The website for **Malli**, an Indian restaurant opening in Fall 2026 at 131 Oakview Commons Drive, Suite 109, Holly Springs, NC 27540.
+The website for **Malli**, an Indian restaurant opening Monday, December 14, 2026 at 6 PM at 131 Oakview Commons Drive, Suite 109, Holly Springs, NC 27540.
 
 > *Indian Dining, Reimagined.* Malli is the word for jasmine in several Indian languages, and in another southern language it also means "come back."
 
@@ -18,7 +18,7 @@ The site is a **paged, full-screen layout** rather than one long scrolling page.
 
 ### Pages
 
-1. **Home** – the Malli mark, wordmark and "Wine, dine, gather" tagline over a photo of the Tulip dining room, with animated silk waves and a drifting color mesh that respond to the pointer.
+1. **Home** – the Malli mark, wordmark and "Wine, dine, gather" tagline over a photo of the Tulip dining room, with animated silk waves and a drifting color mesh that respond to the pointer. A live countdown to the grand opening (Monday, December 14, 2026, 6:00 PM Eastern) sits under the tagline; at opening time it switches itself to *Now open*.
 2. **The Malli promise** – a short statement: every dish has a story, every cocktail a personality, every visit a memory.
 3. **Our story** – why the restaurant is called Malli, its three pillars (Authentic Flavors, Elevated Experience, People at the Heart) and a photo of Tulip.
 4. **Spaces** – an auto-rotating showcase of the five rooms, each with a photo cut to the petal shape of the ceiling. The room names run in a row just under the heading (click one to jump to it), with the selected room's details below:
@@ -38,6 +38,7 @@ The site is a **paged, full-screen layout** rather than one long scrolling page.
 - **Search and sharing**: page title *Malli | Indian Reimagined | Holly Springs, NC*, a search description, tab icons, a share image for link previews (Open Graph and X/Twitter) and Restaurant details for Google (structured data: name, address, phone, email, cuisine, Instagram).
 - **Image descriptions**: the main photos are real images with alt text; gallery tiles carry descriptive labels.
 - **Responsive** layouts for desktop, tablet and phone.
+- **Opening countdown**: the opening time is set in one place in `index.html` (`2026-12-14T18:00:00-05:00`). At that moment the homepage countdown becomes *Now open* and the Contact page changes to *Join us for dinner* / *Opened: December 14, 2026*.
 - **Phone order/reserve bar**: on phones only, a rounded bar slides up from the bottom with *Order Online* and *Reserve a Table* (both go to Contact until ordering and reservations open). The header buttons and footer are hidden on phones to make room.
 - **Reduced motion**: animations switch off for visitors who have that setting turned on in their device.
 - Footer links to Instagram ([@malli.indian](https://www.instagram.com/malli.indian/)), phone and [mallinc.us](https://mallinc.us/).
