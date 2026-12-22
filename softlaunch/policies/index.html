@@ -1,0 +1,215 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Dining Etiquette &amp; Policies | Malli</title>
+<meta name="robots" content="noindex, nofollow">
+<meta name="description" content="Dress code, reservations, cancellations, private dining, gratuity, corkage and other guest policies at Malli in Holly Springs, NC.">
+<link rel="icon" type="image/png" href="../../images/favicon-32.png">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;1,300;1,400&family=Jost:wght@300;400;500&display=swap">
+<style>
+:root{--bg:#1a080e; --bg2:#240b14; --fg:#f4ead8; --dim:rgba(244,234,216,.72); --faint:rgba(244,234,216,.42); --gold:#c9a45c; --gold2:#e5cc98; --line:rgba(201,164,92,.26); --hair:rgba(201,164,92,.14); --serif:"Cormorant Garamond",Georgia,serif; --sans:"Jost","Helvetica Neue",Arial,sans-serif}
+*{box-sizing:border-box} html{scroll-behavior:smooth}
+body{margin:0; background:var(--bg); color:var(--fg); font:300 1rem/1.8 var(--sans); -webkit-font-smoothing:antialiased}
+a{color:var(--gold2); text-decoration:none; border-bottom:1px solid rgba(229,204,152,.35); transition:border-color .25s,color .25s}
+a:hover{color:#f3dcab; border-color:var(--gold2)}
+/* header */
+.top{position:fixed; inset:0 0 auto 0; z-index:10; display:flex; align-items:center; justify-content:space-between; gap:1rem; padding:1rem clamp(16px,5vw,64px); transition:background .3s, border-color .3s; border-bottom:1px solid transparent}
+.top.solid{background:rgba(26,8,14,.92); backdrop-filter:blur(12px); -webkit-backdrop-filter:blur(12px); border-color:var(--line)}
+.top a{border:0}
+.logo{display:block; width:38px; height:38px; background:var(--gold); -webkit-mask:url(../../images/logo-mark.png) center/contain no-repeat; mask:url(../../images/logo-mark.png) center/contain no-repeat}
+.top nav{display:flex; gap:clamp(.9rem,2vw,1.9rem); font:400 .7rem var(--sans); letter-spacing:.2em; text-transform:uppercase}
+.top nav a{color:var(--fg)} .top nav a.on{color:var(--gold2)}
+.res{padding:.62rem 1.3rem; border-radius:999px; background:linear-gradient(135deg,#ecd3a0,#c49a50); color:#3a0f1d !important; font:500 .64rem var(--sans); letter-spacing:.22em; text-transform:uppercase; white-space:nowrap; box-shadow:0 10px 24px -12px rgba(201,164,92,.8)}
+/* hero */
+.hero{position:relative; min-height:clamp(420px,62vh,620px); display:grid; place-items:center; text-align:center; padding:7rem clamp(18px,5vw,40px) 4rem; overflow:hidden; isolation:isolate}
+.hero::before{content:""; position:absolute; inset:0; z-index:-2; background:url(../../images/gardenia-events.webp) center 40%/cover no-repeat; filter:brightness(.42) saturate(.85) sepia(.12); transform:scale(1.04)}
+.hero::after{content:""; position:absolute; inset:0; z-index:-1; background:radial-gradient(ellipse 70% 70% at 50% 45%,rgba(26,8,14,.2),rgba(26,8,14,.8) 100%),linear-gradient(180deg,rgba(26,8,14,.7),transparent 30%,transparent 60%,var(--bg))}
+.eb{margin:0; font:400 .68rem var(--sans); letter-spacing:.44em; text-transform:uppercase; color:var(--gold)}
+h1{margin:.9rem 0 0; font:300 clamp(2.5rem,6vw,4.6rem)/1.02 var(--serif); letter-spacing:.005em}
+h1 em{font-style:italic; color:var(--gold2)}
+.orn{display:flex; justify-content:center; align-items:center; gap:.8rem; margin:1.6rem 0 1.4rem}
+.orn i{width:clamp(40px,7vw,80px); height:1px; background:linear-gradient(90deg,transparent,var(--gold))} .orn i:last-child{background:linear-gradient(270deg,transparent,var(--gold))}
+.orn b{width:7px; height:7px; transform:rotate(45deg); border:1px solid var(--gold)}
+.lede{max-width:34rem; margin:0 auto; font:300 italic clamp(1.15rem,2.1vw,1.4rem)/1.6 var(--serif); color:var(--dim)}
+/* at a glance */
+.glance{max-width:1080px; margin:-2.2rem auto 0; padding:0 clamp(16px,5vw,40px); position:relative; z-index:2}
+.glance ul{list-style:none; margin:0; padding:0; display:grid; grid-template-columns:repeat(4,1fr); border:1px solid var(--line); border-radius:14px; background:rgba(36,11,20,.86); backdrop-filter:blur(8px); -webkit-backdrop-filter:blur(8px)}
+.glance li{padding:1.3rem 1rem; text-align:center; border-left:1px solid var(--hair)} .glance li:first-child{border-left:0}
+.glance b{display:block; font:300 clamp(1.7rem,3vw,2.3rem)/1 var(--serif); color:var(--gold2)}
+.glance span{display:block; margin-top:.5rem; font:400 .62rem var(--sans); letter-spacing:.2em; text-transform:uppercase; color:var(--dim)}
+/* body layout */
+.wrap{max-width:1080px; margin:0 auto; padding:clamp(3rem,8vh,5rem) clamp(16px,5vw,40px) 4rem; display:grid; grid-template-columns:220px minmax(0,1fr); gap:clamp(2rem,6vw,5rem)}
+.toc{position:sticky; top:96px; align-self:start}
+.toc p{margin:0 0 .9rem; font:400 .62rem var(--sans); letter-spacing:.3em; text-transform:uppercase; color:var(--gold)}
+.toc ol{list-style:none; margin:0; padding:0; border-left:1px solid var(--hair)}
+.toc a{display:flex; gap:.8rem; align-items:baseline; padding:.42rem 0 .42rem 1rem; margin-left:-1px; border:0; border-left:1px solid transparent; font:400 .8rem var(--sans); letter-spacing:.04em; color:var(--faint)}
+.toc a i{font:italic 400 .85rem var(--serif); color:var(--gold); opacity:.7; min-width:1.6rem}
+.toc a:hover,.toc a.on{color:var(--fg); border-left-color:var(--gold)}
+article{max-width:640px}
+section{padding:0 0 2.6rem; margin:0 0 2.6rem; border-bottom:1px solid var(--hair); scroll-margin-top:100px}
+section:last-of-type{border-bottom:0}
+.num{display:block; font:italic 400 1rem var(--serif); letter-spacing:.08em; color:var(--gold); margin-bottom:.2rem}
+h2{margin:0 0 .9rem; font:300 clamp(1.8rem,3.4vw,2.4rem)/1.15 var(--serif)}
+p{margin:.6rem 0; color:var(--dim)} strong{font-weight:500; color:var(--fg)}
+ul.dots{list-style:none; margin:.8rem 0; padding:0} ul.dots li{position:relative; padding-left:1.3rem; margin:.35rem 0; color:var(--dim)}
+ul.dots li::before{content:""; position:absolute; left:0; top:.78em; width:6px; height:6px; transform:rotate(45deg); border:1px solid var(--gold)}
+/* menu-style price lists */
+dl.menu{margin:1rem 0 .6rem}
+dl.menu div{display:flex; align-items:baseline; gap:.6rem; padding:.5rem 0}
+dl.menu dt{color:var(--fg); font-weight:400}
+dl.menu dt small{display:block; font-size:.78rem; color:var(--faint); font-weight:300}
+dl.menu div::after{content:""; order:2; flex:1; border-bottom:1px dotted rgba(201,164,92,.45); transform:translateY(-.3em)}
+dl.menu dd{order:3; margin:0; font:400 1.25rem var(--serif); color:var(--gold2); white-space:nowrap}
+.note{margin-top:1rem; padding:1rem 1.2rem; border-left:1px solid var(--gold); background:linear-gradient(90deg,rgba(201,164,92,.08),transparent); font:300 italic 1.08rem/1.6 var(--serif); color:var(--fg)}
+/* closing */
+.close{text-align:center; padding:1rem clamp(16px,5vw,40px) 5rem}
+.close p{max-width:34rem; margin:0 auto; font:300 italic 1.3rem/1.6 var(--serif); color:var(--fg)}
+.close small{display:block; margin-top:.9rem; font:400 .74rem var(--sans); color:var(--faint)}
+.sig{margin-top:1.4rem !important; font:400 .7rem var(--sans) !important; letter-spacing:.34em; text-transform:uppercase; color:var(--gold) !important; font-style:normal !important}
+footer{display:flex; flex-wrap:wrap; justify-content:space-between; gap:.6rem 1.6rem; padding:1.5rem clamp(16px,5vw,64px); border-top:1px solid var(--line); font:400 .68rem var(--sans); letter-spacing:.14em; text-transform:uppercase; color:var(--faint)}
+footer a{border:0}
+@media(max-width:900px){
+  .top nav{display:none}
+  .glance ul{grid-template-columns:repeat(2,1fr)} .glance li:nth-child(3){border-left:0} .glance li:nth-child(n+3){border-top:1px solid var(--hair)}
+  .wrap{grid-template-columns:minmax(0,1fr); gap:1.6rem}
+  .toc,article{min-width:0}
+  .toc{position:sticky; top:68px; z-index:5; margin:0 -16px; padding:.7rem 16px; background:rgba(26,8,14,.94); backdrop-filter:blur(10px); border-bottom:1px solid var(--hair)}
+  .toc p{display:none}
+  .toc ol{display:flex; gap:.4rem; overflow-x:auto; border:0; scrollbar-width:none} .toc ol::-webkit-scrollbar{display:none}
+  .toc a{white-space:nowrap; padding:.4rem .8rem; border:1px solid var(--hair); border-radius:999px; font-size:.72rem}
+  .toc a i{display:none} .toc a.on{border-color:var(--gold); color:var(--gold2)}
+  section{scroll-margin-top:130px}
+}
+@media(max-width:480px){ dl.menu div{flex-wrap:wrap} dl.menu div::after{display:none} dl.menu dd{width:100%; font-size:1.1rem} footer{justify-content:center; text-align:center} }
+@media(prefers-reduced-motion:reduce){ html{scroll-behavior:auto} }
+</style>
+</head>
+<body>
+<header class="top" id="top">
+  <a href="../" aria-label="Malli home"><span class="logo" role="img" aria-label="Malli"></span></a>
+  <nav aria-label="Main"><a href="../#home">Home</a><a href="../#spaces">Spaces</a><a href="../#menu">Menu</a><a href="../#events">Events</a><a href="../#gallery">Gallery</a><a href="../#contact">Contact</a><a class="on" href="./" aria-current="page">Policies</a></nav>
+  <a class="res" href="https://www.opentable.com/r/malli-indian-restaurant-reservations-holly-springs?restref=1567948&amp;lang=en-US&amp;ot_source=Restaurant%20website" target="_blank" rel="noopener">Reserve a Table</a>
+</header>
+
+<header class="hero">
+  <div>
+    <p class="eb">Malli &middot; Holly Springs</p>
+    <h1>Dining Etiquette <em>&amp;</em> Policies</h1>
+    <div class="orn" aria-hidden="true"><i></i><b></b><i></i></div>
+    <p class="lede">Every evening at Malli is meant to feel memorable and unhurried. These few notes help us give every table, and every guest, the care they deserve.</p>
+  </div>
+</header>
+
+<div class="glance" aria-label="At a glance">
+  <ul>
+    <li><b>5+</b><span>Guests ages 5 &amp; up</span></li>
+    <li><b>15 min</b><span>Table hold</span></li>
+    <li><b>20%</b><span>Gratuity, parties of 5+</span></li>
+    <li><b>$35</b><span>Corkage per bottle</span></li>
+  </ul>
+</div>
+
+<div class="wrap">
+  <nav class="toc" aria-label="On this page">
+    <p>On this page</p>
+    <ol>
+      <li><a href="#dress"><i>i</i>Dress code</a></li>
+      <li><a href="#children"><i>ii</i>Children</a></li>
+      <li><a href="#reservations"><i>iii</i>Reservations</a></li>
+      <li><a href="#cancel"><i>iv</i>Cancellations</a></li>
+      <li><a href="#private"><i>v</i>Private dining</a></li>
+      <li><a href="#gratuity"><i>vi</i>Gratuity</a></li>
+      <li><a href="#corkage"><i>vii</i>Corkage &amp; cakes</a></li>
+      <li><a href="#allergies"><i>viii</i>Allergies</a></li>
+      <li><a href="#photo"><i>ix</i>Photography</a></li>
+    </ol>
+  </nav>
+
+  <article>
+    <section id="dress"><span class="num">i.</span><h2>Dress Code</h2>
+      <p>Business casual and elevated evening wear are both welcome. Think polished, comfortable looks you would wear for a celebration, a date night or a memorable dinner out: neat denim, tailored pieces, cocktail dresses, traditional festive attire, crisp shirts and polished shoes.</p>
+      <p>To preserve the setting for everyone, we kindly ask guests to skip:</p>
+      <ul class="dots"><li>Gym or workout attire, sleepwear and beachwear</li><li>Baseball caps, visors and flip-flops</li><li>Men's tank tops</li><li>Clothing that is torn or carries offensive wording</li></ul>
+    </section>
+
+    <section id="children"><span class="num">ii.</span><h2>Children</h2>
+      <p>We are glad to host guests <strong>ages 5 and older</strong>. So that every table enjoys an uninterrupted evening, and to keep everyone safe while our team carries hot plates and glassware, we ask that children stay seated with their party.</p>
+    </section>
+
+    <section id="reservations"><span class="num">iii.</span><h2>Reservations &amp; Dining Time</h2>
+      <p>Reservations are made through <a href="https://www.opentable.com/r/malli-indian-restaurant-reservations-holly-springs?restref=1567948&amp;lang=en-US&amp;ot_source=Restaurant%20website" target="_blank" rel="noopener">OpenTable</a>, and a credit card is required to hold each one. Walk-in guests are always welcome when a table is free.</p>
+      <p>So that we can welcome every guest on time, tables are reserved for:</p>
+      <dl class="menu">
+        <div><dt>1 – 2 guests</dt><dd>1 hr 30 min</dd></div>
+        <div><dt>3 – 4 guests</dt><dd>2 hours</dd></div>
+        <div><dt>5 – 6 guests</dt><dd>2 hr 15 min</dd></div>
+        <div><dt>7 guests or more</dt><dd>2 hr 30 min</dd></div>
+      </dl>
+    </section>
+
+    <section id="cancel"><span class="num">iv.</span><h2>Cancellations &amp; No-Shows</h2>
+      <dl class="menu">
+        <div><dt>Parties of 5 or more<small>Cancelled with less than 24 hours' notice, or no-show</small></dt><dd>$10 per guest</dd></div>
+        <div><dt>Table hold<small>After this, the reservation is treated as a no-show</small></dt><dd>15 minutes</dd></div>
+      </dl>
+      <p>Running late, or need to change the time or party size? Update your OpenTable booking or call us at <a href="tel:+19196500060">(919) 650-0060</a>. Changes depend on availability.</p>
+    </section>
+
+    <section id="private"><span class="num">v.</span><h2>Private Dining &amp; Events</h2>
+      <p>Celebrate in <strong>Magnolia</strong>, our private dining room for up to 12, or <strong>Gardenia</strong>, our mezzanine for up to 36, with a plated 3, 5 or 7 course menu or a buffet in Gardenia. The entire restaurant can also be reserved.</p>
+      <dl class="menu">
+        <div><dt>Magnolia<small>Private dining room, up to 12 guests</small></dt><dd>$1,000 minimum</dd></div>
+        <div><dt>Gardenia<small>Mezzanine, up to 36 guests</small></dt><dd>By arrangement</dd></div>
+        <div><dt>Notice required</dt><dd>At least 1 week</dd></div>
+      </dl>
+      <p>Minimums are food and beverage, before tax and gratuity, and apply toward the final bill. For Gardenia and full-restaurant events, our events manager will plan the menu, minimum and details with you. Cancellations within 14 days incur 25% of the minimum, within 7 days 50%, and within 48 hours 100%.</p>
+      <p class="note">To plan an occasion, write to us at <a href="mailto:events@mallinc.us">events@mallinc.us</a>.</p>
+    </section>
+
+    <section id="gratuity"><span class="num">vi.</span><h2>Gratuity</h2>
+      <p>A gratuity of <strong>20%</strong> is added automatically for parties of <strong>5 or more</strong>, and for all private dining and events. It is shared with our whole team.</p>
+    </section>
+
+    <section id="corkage"><span class="num">vii.</span><h2>Corkage &amp; Celebration Cakes</h2>
+      <dl class="menu">
+        <div><dt>Corkage<small>Per 750 ml bottle not on our list, up to two per table</small></dt><dd>$35</dd></div>
+        <div><dt>Outside cakes<small>Cake-cutting, per guest</small></dt><dd>$5</dd></div>
+      </dl>
+      <p>Celebrating? Let our pastry team make your cake. Cakes can be <strong>preordered</strong> and made to your needs, with your choice of flavor, size, design and message, and eggless or other dietary options. Please order at least 72 hours ahead by calling us or emailing <a href="mailto:events@mallinc.us">events@mallinc.us</a>.</p>
+    </section>
+
+    <section id="allergies"><span class="num">viii.</span><h2>Allergies &amp; Dietary Needs</h2>
+      <p>Many of our dishes can be prepared vegetarian, vegan or gluten-free. Please tell us about any allergies when you reserve, and remind your server when you arrive. Our kitchen handles nuts, dairy, gluten and shellfish, so while we take every care, we cannot guarantee that a dish is completely free of allergens.</p>
+    </section>
+
+    <section id="photo"><span class="num">ix.</span><h2>Photography &amp; Social Media</h2>
+      <p>We may occasionally photograph or film the dining room for our website and social media. If you would prefer not to appear, simply let your host know when you arrive. You are always welcome to share your own photos; tag us <a href="https://www.instagram.com/malli.indian/" target="_blank" rel="noopener">@malli.indian</a>.</p>
+    </section>
+  </article>
+</div>
+
+<div class="close">
+  <div class="orn" aria-hidden="true"><i></i><b></b><i></i></div>
+  <p>Thank you for helping make every night at Malli something special. We look forward to hosting you.</p>
+  <p class="sig">Malli Management Team</p>
+  <small>Final discretion rests with Malli management, consistent with applicable law.</small>
+</div>
+
+<footer><span>&copy; 2026 Malli</span><span>131 Oakview Commons Drive, Suite 109 &middot; Holly Springs, NC 27540</span><a href="tel:+19196500060">(919) 650-0060</a></footer>
+
+<script>
+(function(){
+  var top=document.getElementById('top');
+  function onScroll(){ top.classList.toggle('solid', window.scrollY>40); }
+  addEventListener('scroll',onScroll,{passive:true}); onScroll();
+  if(!('IntersectionObserver' in window)) return;
+  var links={}; [].forEach.call(document.querySelectorAll('.toc a'),function(a){ links[a.getAttribute('href').slice(1)]=a; });
+  var io=new IntersectionObserver(function(es){ es.forEach(function(e){ if(e.isIntersecting){ for(var k in links) links[k].classList.remove('on'); var a=links[e.target.id]; if(a){ a.classList.add('on'); if(a.scrollIntoView && innerWidth<=900) a.parentNode.parentNode.scrollTo({left:a.offsetLeft-16,behavior:'smooth'}); } } }); },{rootMargin:'-40% 0px -55% 0px'});
+  [].forEach.call(document.querySelectorAll('article section'),function(s){ io.observe(s); });
+})();
+</script>
+</body>
+</html>
