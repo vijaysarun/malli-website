@@ -8,7 +8,7 @@
 <meta name="description" content="Dress code, reservations, cancellations, private dining, gratuity, corkage and other guest policies at Malli in Holly Springs, NC.">
 <link rel="icon" type="image/png" href="../../images/favicon-32.png">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;1,300;1,400&family=Jost:wght@300;400;500&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;1,300;1,400&family=Marcellus&family=Jost:wght@300;400;500&display=swap">
 <style>
 :root{--bg:#2a0b15; --bg2:#35101c; --fg:#f4ead8; --dim:rgba(244,234,216,.72); --faint:rgba(244,234,216,.42); --gold:#c9a45c; --gold2:#e5cc98; --line:rgba(201,164,92,.26); --hair:rgba(201,164,92,.14); --serif:"Cormorant Garamond",Georgia,serif; --sans:"Jost","Helvetica Neue",Arial,sans-serif}
 *{box-sizing:border-box} html{scroll-behavior:smooth}
@@ -16,11 +16,12 @@ body{margin:0; background:radial-gradient(ellipse 55% 50% at 15% 40%,rgba(110,26
 a{color:var(--gold2); text-decoration:none; border-bottom:1px solid rgba(229,204,152,.35); transition:border-color .25s,color .25s}
 a:hover{color:#f3dcab; border-color:var(--gold2)}
 /* header */
-.top{position:fixed; inset:0 0 auto 0; z-index:10; display:flex; align-items:center; justify-content:space-between; gap:1rem; padding:1rem clamp(16px,5vw,64px); transition:background .3s, border-color .3s; border-bottom:1px solid transparent}
+.top{position:fixed; inset:0 0 auto 0; z-index:10; display:flex; align-items:center; justify-content:space-between; gap:1rem; padding:1rem clamp(16px,6vw,86px); transition:background .3s, border-color .3s; border-bottom:1px solid transparent}
 .top.solid{background:rgba(42,11,21,.92); backdrop-filter:blur(12px); -webkit-backdrop-filter:blur(12px); border-color:var(--line)}
 .top a{border:0}
 .logo{display:block; width:38px; height:38px; background:var(--gold); -webkit-mask:url(../../images/logo-mark.png) center/contain no-repeat; mask:url(../../images/logo-mark.png) center/contain no-repeat}
-.top nav{display:flex; gap:clamp(.9rem,2vw,1.9rem); font:400 .7rem var(--sans); letter-spacing:.2em; text-transform:uppercase}
+.top nav{display:flex; align-items:center; gap:clamp(.8rem,1.4vw,1.4rem); font:400 .84rem/1 'Marcellus',var(--serif); letter-spacing:.14em; text-transform:uppercase}
+.top nav a{padding-block:.4rem; border-bottom:1px solid transparent!important} .top nav a:hover,.top nav a.on{border-color:var(--gold)!important; color:var(--gold2)}
 .top nav a{color:var(--fg)} .top nav a.on{color:var(--gold2)}
 .res{padding:.62rem 1.3rem; border-radius:999px; background:linear-gradient(135deg,#ecd3a0,#c49a50); color:#3a0f1d !important; font:500 .64rem var(--sans); letter-spacing:.22em; text-transform:uppercase; white-space:nowrap; box-shadow:0 10px 24px -12px rgba(201,164,92,.8)}
 /* hero */

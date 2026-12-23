@@ -656,12 +656,11 @@ html{background:#0d1118; color-scheme:dark}
       <div class="in">
     <p class="eyebrow">Reservations</p>
     <h2>Join us <em data-open-swap="for dinner.">now.</em></h2>
-    <p class="lead">We are in our soft launch, with a limited menu and seating while we settle in. Our grand opening is Friday, January 15.</p>
-    <div class="btns"><a class="btn solid" href="https://www.opentable.com/r/malli-indian-restaurant-reservations-holly-springs?restref=1567948&amp;lang=en-US&amp;ot_source=Restaurant%20website" target="_blank" rel="noopener">Reserve a Table</a><span class="ctx"><a href="mailto:operations@mallinc.us"><svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3.5 6.5l8.5 6.5 8.5-6.5"/></svg>operations@mallinc.us</a><a href="https://www.instagram.com/malli.indian/" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.3" cy="6.7" r="1" fill="currentColor" stroke="none"/></svg>@malli.indian</a></span></div>
-    <div class="info">
-      <div><b>Where</b><span>131 Oakview Commons Drive, Suite 109<br>Holly Springs, NC 27540</span></div>
-      <div><b data-open-swap="Opened">Now in soft launch</b><span data-open-swap="January 15, 2027">Grand opening Friday, Jan 15</span></div>
-      <div><b>Cuisine</b><span>Indian, reimagined</span></div>
+    <p class="lead"><span data-open-swap="Now open in Holly Springs.">Now in soft launch.</span> Grand opening Friday, January&nbsp;15.</p>
+    <div class="btns"><a class="btn solid" href="https://www.opentable.com/r/malli-indian-restaurant-reservations-holly-springs?restref=1567948&amp;lang=en-US&amp;ot_source=Restaurant%20website" target="_blank" rel="noopener">Reserve a Table</a></div>
+    <div class="info cinfo">
+      <div><b>Visit</b><span>131 Oakview Commons Drive, Suite 109<br>Holly Springs, NC 27540</span><a class="tel" href="tel:+19196500060">(919) 650-0060</a></div>
+      <div><b>Get in touch</b><span class="ctx"><a href="mailto:operations@mallinc.us"><svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3.5 6.5l8.5 6.5 8.5-6.5"/></svg>operations@mallinc.us</a><a href="https://www.instagram.com/malli.indian/" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.3" cy="6.7" r="1" fill="currentColor" stroke="none"/></svg>@malli.indian</a></span></div>
     </div>
   </div>
   <div class="mapx">
@@ -1689,5 +1688,26 @@ main>section#promise[id]{justify-content:center}
 #menu .dishes{-webkit-mask-image:linear-gradient(180deg,#000 calc(100% - 2.5rem),transparent)!important; mask-image:linear-gradient(180deg,#000 calc(100% - 2.5rem),transparent)!important}
 @media(max-width:700px){ #menu .dishes{-webkit-mask-image:none!important; mask-image:none!important} }
 @media(min-width:701px){ #menu .dishes{row-gap:1rem!important} #menu .dishes .cat{margin:2.2rem 0 .5rem!important; padding:.8rem 0 .8rem .42em!important} #menu .dishes .cat:first-child{margin-top:.2rem!important} #menu .dish{padding-bottom:.2rem!important} }
+
+/* calmer contact page */
+#contact .cinfo{display:grid!important; grid-template-columns:minmax(0,1.35fr) minmax(0,1fr)!important; gap:1.5rem 2.5rem!important; margin-top:2.2rem!important; padding-top:1.8rem!important; max-width:40rem!important}
+#contact .cinfo>div{display:flex; flex-direction:column; gap:.5rem; align-items:flex-start}
+#contact .cinfo span{font-size:1.02rem; line-height:1.45}
+#contact .cinfo .tel{font:400 .92rem var(--sans); color:var(--gold-soft); text-decoration:none; letter-spacing:.04em}
+#contact .cinfo .tel:hover{color:var(--gold)}
+#contact .cinfo .ctx{display:flex; flex-direction:column; gap:.5rem; align-items:flex-start}
+#contact .cinfo .ctx a{font-size:.88rem}
+#contact .lead{max-width:30rem; font-size:1rem}
+@media(min-width:901px){
+  main>section#contact[id]{grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr)!important; gap:clamp(2rem,6vw,6rem)!important}
+  #contact .mapx{height:min(46vh,380px)!important; max-width:460px!important; justify-self:center}
+  #contact .mapx-card{position:absolute; left:50%; bottom:-1.6rem; transform:translateX(-50%); padding:.55rem .55rem .55rem .95rem; gap:.8rem}
+  #contact .mapx-addr span{display:none}
+}
+@media(max-width:900px){
+  #contact .cinfo{grid-template-columns:minmax(0,1fr)!important; text-align:center; margin-inline:auto!important; gap:1.2rem!important}
+  #contact .cinfo>div,#contact .cinfo .ctx{align-items:center}
+  #contact .mapx{height:240px!important; max-width:420px}
+}
 </style>
 </body></html>
