@@ -598,8 +598,7 @@ html{background:#0d1118; color-scheme:dark}
   <div class="tabs" role="tablist" id="tabs"></div>
   <div class="dishintro" id="dishintro" hidden><span class="eyebrow">Signature Libations</span><p>A Garden of Unexpected Pleasures</p></div>
   <div class="dishes" id="dishes" role="tabpanel"></div>
-  <p class="legend"><b>V</b> Vegetarian · <b>VG</b> Vegan · <b>D</b> Dairy · <b>G</b> Gluten · <b>N</b> Tree nuts · <b>P</b> Peanuts · <b>SF</b> Shellfish · <b>F</b> Fish</p>
-    <p class="note">Our menu is evolving through our soft launch. Tell us what you love. Please speak with your server about any food allergens.</p>
+
 </section>
 
 <section id="events">
@@ -756,6 +755,8 @@ html{background:#0d1118; color-scheme:dark}
     else { var nb=mNavB(); mStick(); y=h.getBoundingClientRect().top+sc.scrollTop-nb-4-(mSel.offsetParent?mSel.offsetHeight+14:0); }
     mMark(k); mLock=Date.now(); sc.scrollTo({top:Math.max(0,y),behavior:'smooth'});
   }
+  function mCompact(){ var sc=mScroller(); document.getElementById('menu').classList.toggle('compact', sc===out && sc.scrollTop>30); }
+  out.addEventListener('scroll',mCompact,{passive:true});
   function mSpy(){
     if(Date.now()-mLock<900) return;
     var sc=mScroller(), top=(sc===out?sc.getBoundingClientRect().top:(mSel&&mSel.offsetParent?mSel.getBoundingClientRect().bottom:mNavB()))+40, cur=mKeys[0];
@@ -768,6 +769,7 @@ html{background:#0d1118; color-scheme:dark}
   mSel=document.createElement('select'); mSel.className='tabsel'; mSel.setAttribute('aria-label','Jump to menu section');
   mKeys.forEach(function(k){ var o=document.createElement('option'); o.textContent=k; mSel.appendChild(o); });
   mSel.addEventListener('change',function(){ mGo(mSel.value); }); tabs.parentNode.insertBefore(mSel,tabs);
+  (function(){ var f=document.createElement('div'); f.className='menu-foot'; f.innerHTML='<p class="legend"><b>V</b> Vegetarian · <b>VG</b> Vegan · <b>D</b> Dairy · <b>G</b> Gluten · <b>N</b> Tree nuts · <b>P</b> Peanuts · <b>SF</b> Shellfish · <b>F</b> Fish</p>\n    <p class="note">Our menu is evolving through our soft launch. Tell us what you love. Please speak with your server about any food allergens.</p>'; out.appendChild(f); })();
   mMark(mKeys[0]);
   window.malliMenuShow=function(name){
     var el=[].filter.call(out.querySelectorAll('.dish'),function(x){ return x.getAttribute('data-name')===name; })[0]; if(!el) return;
@@ -1680,5 +1682,12 @@ main>section#promise[id]{justify-content:center}
 .lb.single .lbp,.lb.single .lbn{display:none}
 #menu .dish h3 .ph-btn{padding:.3rem .42rem!important; gap:0!important}
 #menu .dish h3 .ph-btn svg{width:14px; height:14px}
+#menu .menu-foot{grid-column:1/-1; text-align:center; padding:2.4rem 0 1rem}
+#menu .menu-foot .legend{margin-top:0}
+#menu .head{transition:max-height .45s ease, opacity .35s ease, margin .45s ease; max-height:12rem; overflow:hidden}
+#menu.compact .head{max-height:0; opacity:0; margin:0!important}
+#menu .dishes{-webkit-mask-image:linear-gradient(180deg,#000 calc(100% - 2.5rem),transparent)!important; mask-image:linear-gradient(180deg,#000 calc(100% - 2.5rem),transparent)!important}
+@media(max-width:700px){ #menu .dishes{-webkit-mask-image:none!important; mask-image:none!important} }
+@media(min-width:701px){ #menu .dishes{row-gap:1rem!important} #menu .dishes .cat{margin:2.2rem 0 .5rem!important; padding:.8rem 0 .8rem .42em!important} #menu .dishes .cat:first-child{margin-top:.2rem!important} #menu .dish{padding-bottom:.2rem!important} }
 </style>
 </body></html>
