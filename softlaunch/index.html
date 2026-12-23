@@ -61,7 +61,10 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;1,300;1,400&family=Marcellus&family=Italiana&family=Jost:wght@200;300;400;500&display=swap">
-<style>[hidden]:not([hidden=until-found i]){display:none!important} img{max-width:100%}</style>
+<style>[hidden]:not([hidden=until-found i]){display:none!important} img{max-width:100%}footer .ft-tel{flex:none; white-space:nowrap; text-align:right; color:inherit; text-decoration:none; font:inherit; letter-spacing:inherit; text-transform:inherit; transition:color .2s}
+footer .ft-tel:hover{color:var(--gold)}
+@media(max-width:700px){ footer .ft-tel{margin-left:auto} }
+</style>
 </head>
 <body>
 <style>
@@ -589,7 +592,8 @@ html{background:#0d1118; color-scheme:dark}
   <div class="tabs" role="tablist" id="tabs"></div>
   <div class="dishintro" id="dishintro" hidden><span class="eyebrow">Signature Libations</span><p>A Garden of Unexpected Pleasures</p></div>
   <div class="dishes" id="dishes" role="tabpanel"></div>
-  <p class="note">Our menu is evolving through our soft launch. Tell us what you love.</p>
+  <p class="legend"><b>V</b> Vegetarian · <b>VG</b> Vegan · <b>D</b> Dairy · <b>G</b> Gluten · <b>N</b> Tree nuts · <b>P</b> Peanuts · <b>SF</b> Shellfish · <b>F</b> Fish</p>
+    <p class="note">Our menu is evolving through our soft launch. Tell us what you love. Please speak with your server about any food allergens.</p>
 </section>
 
 <section id="events">
@@ -679,8 +683,8 @@ html{background:#0d1118; color-scheme:dark}
 </nav>
 <footer>
   <span>&copy; 2026 Malli</span>
-  <div class="ci"><span>131 Oakview Commons Drive, Suite 109, Holly Springs, NC 27540</span><a href="tel:+19196500060">(919) 650-0060</a><a href="https://www.instagram.com/malli.indian/" target="_blank" rel="noopener" aria-label="Instagram @malli.indian"><svg viewBox="0 0 24 24" width="13" height="13" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.3" cy="6.7" r="1" fill="currentColor" stroke="none"/></svg>@malli.indian</a></div>
-
+  <div class="ci"><span>131 Oakview Commons Drive, Suite 109, Holly Springs, NC 27540</span></div>
+  <a class="ft-tel" href="tel:+19196500060">(919) 650-0060</a>
 </footer>
 
 <div class="lb" id="lb" role="dialog" aria-modal="true" aria-label="Gallery image"><div class="lbi" id="lbi"></div><div class="lbc" id="lbc"></div><button class="lbx" id="lbx" aria-label="Close">&times;</button><button class="lbp" id="lbp" aria-label="Previous">&larr;</button><button class="lbn" id="lbn" aria-label="Next">&rarr;</button></div>
@@ -718,27 +722,45 @@ html{background:#0d1118; color-scheme:dark}
   go(pages.indexOf(location.hash.slice(1))>=0?location.hash.slice(1):'home',1);
 
   // menu
-  var M={"Amuse-Bouche": [["Amuse Bouche", "", ""]], "Soup": [["Butternut Squash Soup", "", "$12"], ["Pine Nut Shorba", "", "$14"]], "Chaat & Salad": [["Panipuri Quart", "", "$15"], ["Carolina Golden Harvest Chaat", "", "$16"], ["Chaaka Chaat", "", "$17"], ["Ruby Somtam", "", "$15"]], "Starters": [["Kunafa Dahi Kebab", "", "$18"], ["Kashmiri Apricot Sandwich", "", "$20"], ["Ember Malai Broccoli", "", "$18"], ["Charred Pesto Tikka", "", "$20"], ["Himalayan Lamb Chops", "", "$36"], ["Peri Peri Prawns", "", "$22"], ["Red Snapper Tikka", "", "$24"]], "Entrees": [["Paneer Steak Masala", "", "$23"], ["36 Hour Dal", "", "$22"], ["Mushroom & Chestnut Moilee", "", "$25"], ["Saag Burrata", "", "$26"], ["Lobster Manga Curry", "", "$34"], ["Old Delhi Butter Chicken", "", "$26"], ["Goan Branzino Fish Curry", "", "$32"], ["Spring Chicken Korma", "", "$28"]], "Rice & Accompaniments": [["Steamed Rice", "", "$5"], ["Claypot Chicken Biryani", "", "$25"], ["Raita", "", "$4"], ["Quinoa Curd Rice", "", "$12"]], "Breads": [["Olive Naan", "", "$8"], ["Cheese Naan", "", "$7"], ["Garlic Naan", "", "$6"], ["Tandoori Roti", "", "$6"], ["Truffle Naan", "", "$9"], ["Kaffir Lime Naan", "", "$8"]], "Desserts": [["Chocomosa", "", "$18"], ["Fireball", "", "$22"], ["Fireball w/o Alcohol", "", "$18"], ["Gulab Three Ways", "", "$19"], ["Pina Colada", "", "$16"]], "Complimentary": [["Birthday", "For your celebration, with our compliments", ""], ["Anniversary", "For your celebration, with our compliments", ""]], "Classic Cocktails": [["Amaretto Sour", "", "$16"], ["Amaro Mule", "", "$16"], ["Aviation", "", "$16"], ["Bee's Knees", "", "$14"], ["Boulevardier", "", "$16"], ["Brown Derby", "", "$14"], ["Daiquiri", "", "$14"], ["Dark & Stormy", "", "$15"], ["Espresso Martini", "", "$16"], ["French 75", "", "$18"], ["Gold Rush", "", "$15"], ["Margarita", "", "$14"], ["Martini", "", "$15"], ["Negroni", "", "$16"], ["Old Fashioned", "", "$15"], ["Painkiller", "", "$15"], ["Paper Plane", "Bourbon · Amaro · Aperol", "$13"], ["Penicillin", "", "$14"], ["Perfect Ending", "", "$15"], ["Vieux Carre", "", "$15"], ["Whiskey Sour", "", "$17"]], "House Cocktails": [["Cardamom Old Fashioned", "", "$18"], ["Enlightenment", "", "$18"], ["Ghee Gimlet", "", "$18"], ["Goddess Kali", "", "$18"], ["Karmic Relief", "", "$18"], ["Malli Gin & Tonic", "", "$18"], ["Myna Bird", "", "$18"], ["Princess Jasmine", "", "$18"], ["Sage Advice", "", "$18"], ["Tamarind Flip", "", "$18"]], "NA Beverages": [["Coca Cola", "", "$3"], ["Diet Coke", "", "$3"], ["Sprite", "", "$3"], ["Sparkling Water", "", "$4"], ["Still Water", "", "$6"], ["Iced Tea", "", "$3"], ["Coffee", "", "$3"], ["Cranberry Juice", "", "$3"], ["Orange Juice", "", "$3"], ["Pineapple Juice", "", "$3"]], "Mocktails": [["Fresh Ginger Ale", "", "$12"], ["Tim Collins", "", "$12"], ["Spicy Pina", "", "$13"], ["Dreamsicle Fizz", "", "$13"], ["Hibiscus Lemonade", "", "$8"]]};
+  var M={"Soups": [["Pine Nut Shorba", "Chicken broth, pine nut emulsion, pulled chicken, charred scallion.", "$14", "N"], ["Butternut Squash Soup", "Roasted squash, warm spices, curry leaf oil, micro-greens.", "$12", "V"]], "Chaat & Salad": [["Panipuri Quart", "Crisp puri, finger lime, spiced purple potato, four paani flight.", "$15", "G VG"], ["Chakka Chaat", "Pulled jackfruit, tempered chana, mint chutney, gold leaf.", "$17", "V"], ["Carolina Golden Harvest Chaat", "Lowcountry sweet corn, sweet potato, guacamole, chaat spices.", "$16", "V"], ["Ruby Somtam", "Green papaya, pomegranate, cherry tomato, tamarind-jaggery, cashew.", "$15", "N VG"]], "Starters": [["Kunafa Dahi Kebab", "Hung yogurt, heirloom spices, crisp kunafa crust, date chutney.", "$18", "D G V"], ["Kashmiri Apricot Sandwich", "Compressed paneer, sun-dried apricot, coriander lace tuile.", "$20", "D V"], ["Ember Malai Broccoli", "Tandoor-charred broccoli, malai, green cardamom, honeysuckle.", "$18", "D V"], ["Charred Pesto Tikka", "Chargrilled chicken tikka, fresh herb pesto, toasted nuts.", "$20", "D N"], ["Himalayan Lamb Chops", "Charcoal-grilled chops, cashew, mace, ghee.", "$36", "D N"], ["Peri Peri Prawns (P³)", "Clay-oven prawns, peri-peri, sea-lime.", "$22", "SF"], ["Red Snapper Tikka", "Smoked red snapper, wasabi mayonnaise.", "$24", "F"]], "Entrées": [["Paneer Steak Masala", "Stuffed paneer tiles, tomato makhani, wildflower honey.", "$23", "D N V"], ["36-Hour Dal", "Charcoal-fired black lentil makhani, smoke, cream.", "$22", "D V"], ["Mushroom & Chestnut Moilee", "Mushrooms, roasted chestnut, asparagus, coconut-lemongrass broth.", "$25", "N VG"], ["Saag Burrata", "Burrata, smoky spices, local greens purée.", "$26", "D V"], ["Lobster Manga Curry", "Clay-oven lobster, Alphonso mango, coconut cream, curry leaf.", "$34", "SF"], ["Old Delhi Butter Chicken", "Oak-roasted chicken, slow-simmered tomato makhani.", "$26", "D"], ["Goan Branzino Fish Curry", "Pan-seared fish, coconut, kokum, curry leaf.", "$32", "D F"], ["Spring Chicken Korma", "Charcoal-smoked chicken, cashew and fenugreek sauce.", "$28", "D N"]], "Rice & Accompaniments": [["Steamed Rice", "Steamed long-grain basmati.", "$5", "VG"], ["Raita", "Chilled whipped yogurt, roasted cumin, fresh herbs.", "$4", "D V"], ["Claypot Chicken Biryani", "Aged basmati, chicken, saffron, mint, rosewater.", "$25", "D"], ["Quinoa Curd Rice", "Chilled quinoa, whipped yogurt, curry leaf, mustard seed, pomegranate.", "$12", "D V"]], "Breads": [["Olive Naan", "Tandoor naan, black olive, truffle.", "$8", "D G V"], ["Garlic Naan", "Tandoor naan, garlic, butter.", "$6", "D G V"], ["Truffle Naan", "Tandoor naan, black truffle oil, butter.", "$9", "D G V"], ["Cheese Naan", "Tandoor naan filled with cheese.", "$7", "D G V"], ["Tandoori Roti", "Whole-wheat roti, clay oven.", "$6", "G V"], ["Kaffir Lime Naan", "Tandoor naan, kaffir lime leaf, butter.", "$8", "D G V"]]};
   var INTRO={};
   var tabs=document.getElementById('tabs'), out=document.getElementById('dishes');
-  function show(k){
-    [].forEach.call(tabs.children,function(b){ b.setAttribute('aria-selected', b.textContent===k); });
-    var intro=document.getElementById('dishintro'), it=INTRO[k]; intro.hidden=!it; if(it){ intro.children[0].textContent=it[0]; intro.children[1].textContent=it[1]; } out.classList.toggle('col',M[k].length>6);
-    out.innerHTML=''; M[k].forEach(function(d){
+  var mKeys=Object.keys(M), mHeads={}, mSel, mLock=0;
+  out.removeAttribute('role');
+  mKeys.forEach(function(k,i){
+    var h4=document.createElement('h4'); h4.className='cat'; h4.textContent=k; h4.id='m-'+i; out.appendChild(h4); mHeads[k]=h4;
+    M[k].forEach(function(d){
       var a=document.createElement('article'); a.className='dish';
-      var h=document.createElement('h3'); h.textContent=d[0];
+      var h=document.createElement('h3'); h.textContent=d[0]; if(d[3]){ var t=document.createElement('sup'); t.className='dt'; t.textContent=d[3]; h.appendChild(document.createTextNode(' ')); h.appendChild(t); }
       var p=document.createElement('p'); p.textContent=d[1];
       a.appendChild(h); a.appendChild(p);
       if(d[2]){ var s=document.createElement('small'); s.textContent=d[2]; a.appendChild(s); }
       out.appendChild(a);
     });
+  });
+  function mScroller(){ return getComputedStyle(out).overflowY==='auto'&&out.scrollHeight>out.clientHeight+2 ? out : document.getElementById('menu'); }
+  function mMark(k){ [].forEach.call(tabs.children,function(b){ b.setAttribute('aria-selected', b.textContent===k); }); if(mSel) mSel.value=k; }
+  function mNavB(){ var n=document.getElementById('nav'); return n?Math.max(0,n.getBoundingClientRect().bottom):0; }
+  function mGo(k){
+    var sc=mScroller(), h=mHeads[k], y;
+    if(sc===out) y=h.getBoundingClientRect().top-sc.getBoundingClientRect().top+sc.scrollTop-2;
+    else { var nb=mNavB(); mStick(); y=h.getBoundingClientRect().top+sc.scrollTop-nb-4-(mSel.offsetParent?mSel.offsetHeight+14:0); }
+    mMark(k); mLock=Date.now(); sc.scrollTo({top:Math.max(0,y),behavior:'smooth'});
   }
-  Object.keys(M).forEach(function(k,i){ var b=document.createElement('button'); b.className='tab'; b.setAttribute('role','tab'); b.textContent=k; b.addEventListener('click',function(){show(k)}); tabs.appendChild(b); });
-  var sel=document.createElement('select'); sel.className='tabsel'; sel.setAttribute('aria-label','Menu category');
-  Object.keys(M).forEach(function(k){ var o=document.createElement('option'); o.textContent=k; sel.appendChild(o); });
-  sel.addEventListener('change',function(){ show(sel.value); }); tabs.parentNode.insertBefore(sel,tabs);
-  var _show=show; show=function(k){ _show(k); sel.value=k; };
-  show(Object.keys(M)[0]);
+  function mSpy(){
+    if(Date.now()-lock<900) return;
+    var sc=mScroller(), top=(sc===out?sc.getBoundingClientRect().top:(mSel&&mSel.offsetParent?mSel.getBoundingClientRect().bottom:mNavB()))+40, cur=mKeys[0];
+    if(sc.scrollTop+sc.clientHeight>=sc.scrollHeight-4) cur=mKeys[mKeys.length-1];
+    else mKeys.forEach(function(k){ if(mHeads[k].getBoundingClientRect().top<=top) cur=k; });
+    mMark(cur);
+  }
+  out.addEventListener('scroll',mSpy,{passive:true}); document.getElementById('menu').addEventListener('scroll',mSpy,{passive:true});
+  mKeys.forEach(function(k){ var b=document.createElement('button'); b.className='tab'; b.setAttribute('role','tab'); b.textContent=k; b.addEventListener('click',function(){mGo(k)}); tabs.appendChild(b); });
+  mSel=document.createElement('select'); mSel.className='tabsel'; mSel.setAttribute('aria-label','Jump to menu section');
+  mKeys.forEach(function(k){ var o=document.createElement('option'); o.textContent=k; mSel.appendChild(o); });
+  mSel.addEventListener('change',function(){ mGo(mSel.value); }); tabs.parentNode.insertBefore(mSel,tabs);
+  mMark(mKeys[0]);
+  function mStickTop(){ var pt=parseFloat(getComputedStyle(document.getElementById('menu')).paddingTop)||0; return mNavB()+4-pt; } function mStick(){ if(mSel.offsetParent) mSel.style.top=mStickTop()+'px'; } mStick(); window.addEventListener('resize',mStick); document.getElementById('menu').addEventListener('scroll',mStick,{passive:true});
 
   // palette
   var root=document.documentElement, sws=document.querySelectorAll('.sw button');
@@ -1569,5 +1591,13 @@ img.venue{width:100%; height:100%; object-fit:cover; object-position:center 40%;
   .nav .links a[href="#home"]{display:none}
 }
 #menu .dish small{color:var(--gold-soft); letter-spacing:.08em; text-transform:none; font-size:.8rem}
+.dishes.col{grid-auto-flow:row; grid-template-rows:none}
+#menu .dish h3 .dt{font:500 .52rem var(--sans); letter-spacing:.12em; color:var(--gold); vertical-align:super; margin-left:.1rem}
+#menu .legend{font:400 .58rem var(--sans); letter-spacing:.14em; text-transform:uppercase; color:var(--fg-faint); margin-top:1.2rem}
+#menu .legend b{color:var(--gold); font-weight:500}
+#menu .dishes .cat{grid-column:1/-1; font:500 .62rem var(--sans); letter-spacing:.32em; text-transform:uppercase; color:var(--gold); padding:1.4rem 0 .2rem; margin:0; border-bottom:1px solid var(--line)}
+#menu .dishes .cat:first-child{padding-top:.2rem}
+#menu .dishes{align-content:start}
+@media(max-width:700px){ #menu .tabsel{position:sticky; top:0; z-index:5; background:rgb(var(--navsolid)); box-shadow:0 10px 18px -6px rgb(var(--navsolid))} }
 </style>
 </body></html>
