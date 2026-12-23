@@ -71,12 +71,12 @@ footer .ft-tel:hover{color:var(--gold)}
 /* Layout: classic restaurant site (nav, hero, story, spaces, menu, events, gallery, reserve)
    set in lacquered claret and ivory, with antique gold as the only accent. */
 :root{
---img-dahi:url(../images/dahi-vada.webp);
---img-plate:url(../images/stuffed-kebabs.webp);
---img-karahi:url(../images/lamb-karahi.webp);
---img-seekh:url(../images/seekh-kebabs.webp);
+--img-dahi:url(images/dahi-vada.webp);
+--img-plate:url(images/stuffed-kebabs.webp);
+--img-karahi:url(images/lamb-karahi.webp);
+--img-seekh:url(images/seekh-kebabs.webp);
 --img-puri:url(../images/pani-puri.webp);
---img-hex:url(../images/grilled-fish.webp);
+--img-hex:url(images/grilled-fish.webp);
 --img-tulip:url(../images/tulip-dining-room.webp);
 --img-jasmine:url(../images/jasmine-bar.webp);
 --img-magnolia:url(../images/magnolia-private-dining.webp);
@@ -731,7 +731,7 @@ html{background:#0d1118; color-scheme:dark}
   var M={"Soups": [["Pine Nut Shorba", "Chicken broth, pine nut emulsion, pulled chicken, charred scallion.", "$14", "N"], ["Butternut Squash Soup", "Roasted squash, warm spices, curry leaf oil, micro-greens.", "$12", "V"]], "Chaat & Salad": [["Panipuri Quart", "Crisp puri, finger lime, spiced purple potato, four paani flight.", "$15", "G VG"], ["Chakka Chaat", "Pulled jackfruit, tempered chana, mint chutney, gold leaf.", "$17", "V"], ["Carolina Golden Harvest Chaat", "Lowcountry sweet corn, sweet potato, guacamole, chaat spices.", "$16", "V"], ["Ruby Somtam", "Green papaya, pomegranate, cherry tomato, tamarind-jaggery, cashew.", "$15", "N VG"]], "Starters": [["Kunafa Dahi Kebab", "Hung yogurt, heirloom spices, crisp kunafa crust, date chutney.", "$18", "D G V"], ["Kashmiri Apricot Sandwich", "Compressed paneer, sun-dried apricot, coriander lace tuile.", "$20", "D V"], ["Ember Malai Broccoli", "Tandoor-charred broccoli, malai, green cardamom, honeysuckle.", "$18", "D V"], ["Charred Pesto Tikka", "Chargrilled chicken tikka, fresh herb pesto, toasted nuts.", "$20", "D N"], ["Himalayan Lamb Chops", "Charcoal-grilled chops, cashew, mace, ghee.", "$36", "D N"], ["Peri Peri Prawns (P³)", "Clay-oven prawns, peri-peri, sea-lime.", "$22", "SF"], ["Red Snapper Tikka", "Smoked red snapper, wasabi mayonnaise.", "$24", "F"]], "Entrées": [["Paneer Steak Masala", "Stuffed paneer tiles, tomato makhani, wildflower honey.", "$23", "D N V"], ["36-Hour Dal", "Charcoal-fired black lentil makhani, smoke, cream.", "$22", "D V"], ["Mushroom & Chestnut Moilee", "Mushrooms, roasted chestnut, asparagus, coconut-lemongrass broth.", "$25", "N VG"], ["Saag Burrata", "Burrata, smoky spices, local greens purée.", "$26", "D V"], ["Lobster Manga Curry", "Clay-oven lobster, Alphonso mango, coconut cream, curry leaf.", "$34", "SF"], ["Old Delhi Butter Chicken", "Oak-roasted chicken, slow-simmered tomato makhani.", "$26", "D"], ["Goan Branzino Fish Curry", "Pan-seared fish, coconut, kokum, curry leaf.", "$32", "D F"], ["Spring Chicken Korma", "Charcoal-smoked chicken, cashew and fenugreek sauce.", "$28", "D N"]], "Rice & Accompaniments": [["Steamed Rice", "Steamed long-grain basmati.", "$5", "VG"], ["Raita", "Chilled whipped yogurt, roasted cumin, fresh herbs.", "$4", "D V"], ["Claypot Chicken Biryani", "Aged basmati, chicken, saffron, mint, rosewater.", "$25", "D"], ["Quinoa Curd Rice", "Chilled quinoa, whipped yogurt, curry leaf, mustard seed, pomegranate.", "$12", "D V"]], "Breads": [["Olive Naan", "Tandoor naan, black olive, truffle.", "$8", "D G V"], ["Garlic Naan", "Tandoor naan, garlic, butter.", "$6", "D G V"], ["Truffle Naan", "Tandoor naan, black truffle oil, butter.", "$9", "D G V"], ["Cheese Naan", "Tandoor naan filled with cheese.", "$7", "D G V"], ["Tandoori Roti", "Whole-wheat roti, clay oven.", "$6", "G V"], ["Kaffir Lime Naan", "Tandoor naan, kaffir lime leaf, butter.", "$8", "D G V"]], "Desserts": [["Fireball", "Rasmalai tiramisu beneath a chocolate dome, finished tableside. Flambéed (alcohol) $22 · Tableside crack $18.", "$22 · $18", "D G V"], ["Gulab, Three Ways", "Raspberry mousse on rose jelly, mini gulab jamun, vanilla ice cream, rose foam, berries.", "$19", "D G V"], ["Chocomosa", "Chocolate samosa, crispy nest, vanilla ice cream, salted caramel.", "$18", "D G V"], ["Piña Colada", "Dark chocolate coconut shell, coconut cream, pineapple relish.", "$16", "VG"]]};
   var INTRO={};
   var tabs=document.getElementById('tabs'), out=document.getElementById('dishes');
-  var mPH={"Panipuri Quart": "--img-puri2", "Peri Peri Prawns (P³)": "--img-prawns", "Mushroom & Chestnut Moilee": "--img-moilee", "Quinoa Curd Rice": "--img-quinoa", "Paneer Steak Masala": "--img-paneer", "Piña Colada": "--img-pina", "Pine Nut Shorba": "--img-shorba", "Goan Branzino Fish Curry": "--img-goan", "Ember Malai Broccoli": "--img-broc", "Spring Chicken Korma": "--img-korma", "Saag Burrata": "--img-burrata", "Chocomosa": "--img-choco"};
+  var mPH={"Gulab, Three Ways": "--img-gulab", "Panipuri Quart": "--img-puri2", "Peri Peri Prawns (P³)": "--img-prawns", "Mushroom & Chestnut Moilee": "--img-moilee", "Quinoa Curd Rice": "--img-quinoa", "Paneer Steak Masala": "--img-paneer", "Piña Colada": "--img-pina", "Pine Nut Shorba": "--img-shorba", "Goan Branzino Fish Curry": "--img-goan", "Ember Malai Broccoli": "--img-broc", "Spring Chicken Korma": "--img-korma", "Saag Burrata": "--img-burrata", "Chocomosa": "--img-choco"};
   var mKeys=Object.keys(M), mHeads={}, mSel, mLock=0;
   out.removeAttribute('role');
   mKeys.forEach(function(k,i){
@@ -1107,6 +1107,7 @@ html{background:#0d1118; color-scheme:dark}
     var sec=document.getElementById('gallery'), tiles=[].slice.call(document.querySelectorAll('.gal .g'));
     if(!sec||!tiles.length) return;
     var POOL=[
+      ['--img-gulab','Gulab, three ways','center','Gulab, three ways dessert','Gulab, Three Ways'],
       ['--img-puri2','Panipuri quart','center','Panipuri quart with a flight of paani','Panipuri Quart'],
       ['--img-prawns','Peri peri prawns','center','Peri peri prawns','Peri Peri Prawns (P³)'],
       ['--img-moilee','Mushroom & chestnut moilee','center','Mushroom and chestnut moilee','Mushroom & Chestnut Moilee'],
@@ -1607,7 +1608,7 @@ img.venue{width:100%; height:100%; object-fit:cover; object-position:center 40%;
 @media(min-width:701px) and (max-height:760px){ .hero .sl{margin:1rem auto 1.3rem} .sl-h{font-size:clamp(1.7rem,5vh,2.3rem)} }
 </style>
 <style>
-:root{--img-quinoa:url(images/quinoa-curd-rice.webp);--img-moilee:url(images/mushroom-chestnut-moilee.webp);--img-prawns:url(images/peri-peri-prawns.webp);--img-puri2:url(images/panipuri-quart.webp);--img-pina:url(images/pina-colada.webp);--img-paneer:url(images/paneer-steak-masala.webp);--img-shorba:url(images/pine-nut-shorba.webp);--img-goan:url(images/goan-branzino.webp);--img-broc:url(https://brown-mandrill-915798.hostingersite.com/images/ember-tandoor-broccoli.png);--img-korma:url(images/spring-chicken-korma.webp);--img-burrata:url(images/saag-burrata.webp);--img-choco:url(images/chocomosa.webp);}
+:root{--img-gulab:url(images/gulab-three-ways.webp);--img-quinoa:url(images/quinoa-curd-rice.webp);--img-moilee:url(images/mushroom-chestnut-moilee.webp);--img-prawns:url(images/peri-peri-prawns.webp);--img-puri2:url(images/panipuri-quart.webp);--img-pina:url(images/pina-colada.webp);--img-paneer:url(images/paneer-steak-masala.webp);--img-shorba:url(images/pine-nut-shorba.webp);--img-goan:url(images/goan-branzino.webp);--img-broc:url(https://brown-mandrill-915798.hostingersite.com/images/ember-tandoor-broccoli.png);--img-korma:url(images/spring-chicken-korma.webp);--img-burrata:url(images/saag-burrata.webp);--img-choco:url(images/chocomosa.webp);}
 /* soft-launch preview additions */
 .tabsel{display:none}
 @media(max-width:700px){
