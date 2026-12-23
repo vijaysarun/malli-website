@@ -739,7 +739,7 @@ html{background:#0d1118; color-scheme:dark}
     M[k].forEach(function(d){
       var a=document.createElement('article'); a.className='dish';
       var h=document.createElement('h3'); h.textContent=d[0]; if(d[3]){ var t=document.createElement('sup'); t.className='dt'; t.textContent=d[3]; h.appendChild(document.createTextNode(' ')); h.appendChild(t); }
-      if(mPH[d[0]]){ (function(v,n){ var pb=document.createElement('button'); pb.type='button'; pb.className='ph-btn'; pb.setAttribute('aria-label','View photo of '+n); pb.innerHTML='<svg viewBox="0 0 24 24" width="13" height="13" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M4 8h3l2-2.5h6L17 8h3v11H4z"/><circle cx="12" cy="13.2" r="3.4"/></svg><span>Photo</span>'; pb.addEventListener('click',function(){ if(window.malliShowPhoto) window.malliShowPhoto(v,n); }); h.appendChild(pb); })(mPH[d[0]],d[0]); a.setAttribute('data-name',d[0]); }
+      if(mPH[d[0]]){ (function(v,n){ var pb=document.createElement('button'); pb.type='button'; pb.className='ph-btn'; pb.setAttribute('aria-label','View photo of '+n); pb.innerHTML='<svg viewBox="0 0 24 24" width="13" height="13" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M4 8h3l2-2.5h6L17 8h3v11H4z"/><circle cx="12" cy="13.2" r="3.4"/></svg>'; pb.addEventListener('click',function(){ if(window.malliShowPhoto) window.malliShowPhoto(v,n); }); h.appendChild(pb); })(mPH[d[0]],d[0]); a.setAttribute('data-name',d[0]); }
       else a.setAttribute('data-name',d[0]);
       var p=document.createElement('p'); p.textContent=d[1];
       a.appendChild(h); a.appendChild(p);
@@ -1678,5 +1678,7 @@ main>section#promise[id]{justify-content:center}
 .lb .lbc a.lbm:hover{color:var(--gold2,var(--gold)); border-color:var(--gold)}
 @media(max-width:700px){ .lb .lbc a.lbm{display:block; margin:.7rem auto 0; width:max-content} }
 .lb.single .lbp,.lb.single .lbn{display:none}
+#menu .dish h3 .ph-btn{padding:.3rem .42rem!important; gap:0!important}
+#menu .dish h3 .ph-btn svg{width:14px; height:14px}
 </style>
 </body></html>
