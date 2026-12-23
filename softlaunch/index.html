@@ -731,6 +731,7 @@ html{background:#0d1118; color-scheme:dark}
   var M={"Soups": [["Pine Nut Shorba", "Chicken broth, pine nut emulsion, pulled chicken, charred scallion.", "$14", "N"], ["Butternut Squash Soup", "Roasted squash, warm spices, curry leaf oil, micro-greens.", "$12", "V"]], "Chaat & Salad": [["Panipuri Quart", "Crisp puri, finger lime, spiced purple potato, four paani flight.", "$15", "G VG"], ["Chakka Chaat", "Pulled jackfruit, tempered chana, mint chutney, gold leaf.", "$17", "V"], ["Carolina Golden Harvest Chaat", "Lowcountry sweet corn, sweet potato, guacamole, chaat spices.", "$16", "V"], ["Ruby Somtam", "Green papaya, pomegranate, cherry tomato, tamarind-jaggery, cashew.", "$15", "N VG"]], "Starters": [["Kunafa Dahi Kebab", "Hung yogurt, heirloom spices, crisp kunafa crust, date chutney.", "$18", "D G V"], ["Kashmiri Apricot Sandwich", "Compressed paneer, sun-dried apricot, coriander lace tuile.", "$20", "D V"], ["Ember Malai Broccoli", "Tandoor-charred broccoli, malai, green cardamom, honeysuckle.", "$18", "D V"], ["Charred Pesto Tikka", "Chargrilled chicken tikka, fresh herb pesto, toasted nuts.", "$20", "D N"], ["Himalayan Lamb Chops", "Charcoal-grilled chops, cashew, mace, ghee.", "$36", "D N"], ["Peri Peri Prawns (P³)", "Clay-oven prawns, peri-peri, sea-lime.", "$22", "SF"], ["Red Snapper Tikka", "Smoked red snapper, wasabi mayonnaise.", "$24", "F"]], "Entrées": [["Paneer Steak Masala", "Stuffed paneer tiles, tomato makhani, wildflower honey.", "$23", "D N V"], ["36-Hour Dal", "Charcoal-fired black lentil makhani, smoke, cream.", "$22", "D V"], ["Mushroom & Chestnut Moilee", "Mushrooms, roasted chestnut, asparagus, coconut-lemongrass broth.", "$25", "N VG"], ["Saag Burrata", "Burrata, smoky spices, local greens purée.", "$26", "D V"], ["Lobster Manga Curry", "Clay-oven lobster, Alphonso mango, coconut cream, curry leaf.", "$34", "SF"], ["Old Delhi Butter Chicken", "Oak-roasted chicken, slow-simmered tomato makhani.", "$26", "D"], ["Goan Branzino Fish Curry", "Pan-seared fish, coconut, kokum, curry leaf.", "$32", "D F"], ["Spring Chicken Korma", "Charcoal-smoked chicken, cashew and fenugreek sauce.", "$28", "D N"]], "Rice & Accompaniments": [["Steamed Rice", "Steamed long-grain basmati.", "$5", "VG"], ["Raita", "Chilled whipped yogurt, roasted cumin, fresh herbs.", "$4", "D V"], ["Claypot Chicken Biryani", "Aged basmati, chicken, saffron, mint, rosewater.", "$25", "D"], ["Quinoa Curd Rice", "Chilled quinoa, whipped yogurt, curry leaf, mustard seed, pomegranate.", "$12", "D V"]], "Breads": [["Olive Naan", "Tandoor naan, black olive, truffle.", "$8", "D G V"], ["Garlic Naan", "Tandoor naan, garlic, butter.", "$6", "D G V"], ["Truffle Naan", "Tandoor naan, black truffle oil, butter.", "$9", "D G V"], ["Cheese Naan", "Tandoor naan filled with cheese.", "$7", "D G V"], ["Tandoori Roti", "Whole-wheat roti, clay oven.", "$6", "G V"], ["Kaffir Lime Naan", "Tandoor naan, kaffir lime leaf, butter.", "$8", "D G V"]], "Desserts": [["Fireball", "Rasmalai tiramisu beneath a chocolate dome, finished tableside. Flambéed (alcohol) $22 · Tableside crack $18.", "$22 · $18", "D G V"], ["Gulab, Three Ways", "Raspberry mousse on rose jelly, mini gulab jamun, vanilla ice cream, rose foam, berries.", "$19", "D G V"], ["Chocomosa", "Chocolate samosa, crispy nest, vanilla ice cream, salted caramel.", "$18", "D G V"], ["Piña Colada", "Dark chocolate coconut shell, coconut cream, pineapple relish.", "$16", "VG"]]};
   var INTRO={};
   var tabs=document.getElementById('tabs'), out=document.getElementById('dishes');
+  var mPH={"Panipuri Quart": "--img-puri2", "Peri Peri Prawns (P³)": "--img-prawns", "Mushroom & Chestnut Moilee": "--img-moilee", "Quinoa Curd Rice": "--img-quinoa", "Paneer Steak Masala": "--img-paneer", "Piña Colada": "--img-pina", "Pine Nut Shorba": "--img-shorba", "Goan Branzino Fish Curry": "--img-goan", "Ember Malai Broccoli": "--img-broc", "Spring Chicken Korma": "--img-korma", "Saag Burrata": "--img-burrata", "Chocomosa": "--img-choco"};
   var mKeys=Object.keys(M), mHeads={}, mSel, mLock=0;
   out.removeAttribute('role');
   mKeys.forEach(function(k,i){
@@ -738,6 +739,8 @@ html{background:#0d1118; color-scheme:dark}
     M[k].forEach(function(d){
       var a=document.createElement('article'); a.className='dish';
       var h=document.createElement('h3'); h.textContent=d[0]; if(d[3]){ var t=document.createElement('sup'); t.className='dt'; t.textContent=d[3]; h.appendChild(document.createTextNode(' ')); h.appendChild(t); }
+      if(mPH[d[0]]){ (function(v,n){ var pb=document.createElement('button'); pb.type='button'; pb.className='ph-btn'; pb.setAttribute('aria-label','View photo of '+n); pb.innerHTML='<svg viewBox="0 0 24 24" width="13" height="13" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M4 8h3l2-2.5h6L17 8h3v11H4z"/><circle cx="12" cy="13.2" r="3.4"/></svg><span>Photo</span>'; pb.addEventListener('click',function(){ if(window.malliShowPhoto) window.malliShowPhoto(v,n); }); h.appendChild(pb); })(mPH[d[0]],d[0]); a.setAttribute('data-name',d[0]); }
+      else a.setAttribute('data-name',d[0]);
       var p=document.createElement('p'); p.textContent=d[1];
       a.appendChild(h); a.appendChild(p);
       if(d[2]){ var s=document.createElement('small'); s.textContent=d[2]; a.appendChild(s); }
@@ -754,7 +757,7 @@ html{background:#0d1118; color-scheme:dark}
     mMark(k); mLock=Date.now(); sc.scrollTo({top:Math.max(0,y),behavior:'smooth'});
   }
   function mSpy(){
-    if(Date.now()-lock<900) return;
+    if(Date.now()-mLock<900) return;
     var sc=mScroller(), top=(sc===out?sc.getBoundingClientRect().top:(mSel&&mSel.offsetParent?mSel.getBoundingClientRect().bottom:mNavB()))+40, cur=mKeys[0];
     if(sc.scrollTop+sc.clientHeight>=sc.scrollHeight-4) cur=mKeys[mKeys.length-1];
     else mKeys.forEach(function(k){ if(mHeads[k].getBoundingClientRect().top<=top) cur=k; });
@@ -766,6 +769,14 @@ html{background:#0d1118; color-scheme:dark}
   mKeys.forEach(function(k){ var o=document.createElement('option'); o.textContent=k; mSel.appendChild(o); });
   mSel.addEventListener('change',function(){ mGo(mSel.value); }); tabs.parentNode.insertBefore(mSel,tabs);
   mMark(mKeys[0]);
+  window.malliMenuShow=function(name){
+    var el=[].filter.call(out.querySelectorAll('.dish'),function(x){ return x.getAttribute('data-name')===name; })[0]; if(!el) return;
+    var sc=mScroller(), y;
+    if(sc===out) y=el.getBoundingClientRect().top-sc.getBoundingClientRect().top+sc.scrollTop-24;
+    else { mStick(); y=el.getBoundingClientRect().top+sc.scrollTop-mNavB()-(mSel.offsetParent?mSel.offsetHeight+24:0)-8; }
+    sc.scrollTo({top:Math.max(0,y),behavior:'smooth'});
+    el.classList.remove('hl'); void el.offsetWidth; el.classList.add('hl');
+  };
   function mStickTop(){ var pt=parseFloat(getComputedStyle(document.getElementById('menu')).paddingTop)||0; return mNavB()+4-pt; } function mStick(){ if(mSel.offsetParent) mSel.style.top=mStickTop()+'px'; } mStick(); window.addEventListener('resize',mStick); document.getElementById('menu').addEventListener('scroll',mStick,{passive:true});
 
   // palette
@@ -898,7 +909,9 @@ html{background:#0d1118; color-scheme:dark}
   try{ (function(){
     var tiles=[].slice.call(document.querySelectorAll('.gal .g')), lb=document.getElementById('lb'), li=document.getElementById('lbi'), lc=document.getElementById('lbc'), cur=0;
     if(!tiles.length||!lb) return;
-    function show(i){ cur=(i+tiles.length)%tiles.length; var t=tiles[cur]; li.style.backgroundImage=getComputedStyle(t).backgroundImage; lc.textContent=t.getAttribute('aria-label')||''; }
+    function cap(label,dish){ lc.textContent=label||''; if(dish){ var a=document.createElement('a'); a.className='lbm'; a.href='#menu'; a.textContent='See it on the menu'; a.addEventListener('click',function(){ close(); setTimeout(function(){ if(window.malliMenuShow) window.malliMenuShow(dish); },650); }); lc.appendChild(a); } }
+    function show(i){ lb.classList.remove('single'); cur=(i+tiles.length)%tiles.length; var t=tiles[cur]; li.style.backgroundImage=getComputedStyle(t).backgroundImage; cap(t.getAttribute('aria-label'),t.getAttribute('data-dish')); }
+    window.malliShowPhoto=function(v,label,dish){ li.style.backgroundImage='var('+v+')'; cap(label,null); lb.classList.add('single'); lb.classList.add('on'); };
     function open(i){ show(i); lb.classList.add('on'); }
     function close(){ lb.classList.remove('on'); }
     tiles.forEach(function(t,i){ t.setAttribute('tabindex','0'); t.setAttribute('role','button'); t.addEventListener('click',function(){open(i)}); t.addEventListener('keydown',function(e){ if(e.key==='Enter'||e.key===' '){ e.preventDefault(); open(i); } }); });
@@ -1094,14 +1107,18 @@ html{background:#0d1118; color-scheme:dark}
     var sec=document.getElementById('gallery'), tiles=[].slice.call(document.querySelectorAll('.gal .g'));
     if(!sec||!tiles.length) return;
     var POOL=[
-      ['--img-paneer','Paneer steak masala','center','Paneer steak masala'],
-      ['--img-pina','Piña colada','center','Piña colada dessert'],
-      ['--img-shorba','Pine nut shorba','38% 55%','Pine nut shorba'],
-      ['--img-goan','Goan branzino curry','center','Goan branzino fish curry'],
-      ['--img-broc','Ember tandoor broccoli','center','Ember tandoor broccoli with sauces'],
-      ['--img-korma','Spring chicken korma','center','Spring chicken korma'],
-      ['--img-burrata','Saag burrata','center','Saag burrata with edible flowers'],
-      ['--img-choco','Chocomosa','center','Chocomosa dessert'],
+      ['--img-puri2','Panipuri quart','center','Panipuri quart with a flight of paani','Panipuri Quart'],
+      ['--img-prawns','Peri peri prawns','center','Peri peri prawns','Peri Peri Prawns (P³)'],
+      ['--img-moilee','Mushroom & chestnut moilee','center','Mushroom and chestnut moilee','Mushroom & Chestnut Moilee'],
+      ['--img-quinoa','Quinoa curd rice','center','Quinoa curd rice in a coconut bowl','Quinoa Curd Rice'],
+      ['--img-paneer','Paneer steak masala','center','Paneer steak masala','Paneer Steak Masala'],
+      ['--img-pina','Piña colada','center','Piña colada dessert','Piña Colada'],
+      ['--img-shorba','Pine nut shorba','38% 55%','Pine nut shorba','Pine Nut Shorba'],
+      ['--img-goan','Goan branzino curry','center','Goan branzino fish curry','Goan Branzino Fish Curry'],
+      ['--img-broc','Ember tandoor broccoli','center','Ember tandoor broccoli with sauces','Ember Malai Broccoli'],
+      ['--img-korma','Spring chicken korma','center','Spring chicken korma','Spring Chicken Korma'],
+      ['--img-burrata','Saag burrata','center','Saag burrata with edible flowers','Saag Burrata'],
+      ['--img-choco','Chocomosa','center','Chocomosa dessert','Chocomosa'],
       ['--img-tulip','Tulip','center','Tulip, the main dining room at Malli'],
       ['--img-jasmine','Jasmine','center','Jasmine, the bar at Malli'],
       ['--img-magnolia','Magnolia','center','Magnolia, the private dining room at Malli'],
@@ -1111,13 +1128,13 @@ html{background:#0d1118; color-scheme:dark}
       ['--img-plate','Stuffed kebabs','center 60%','Stuffed kebabs on spinach and tomato sauces'],
       ['--img-karahi','Lamb karahi','25% 45%','Lamb karahi with a bone marrow garnish'],
       ['--img-seekh','Seekh kebabs','center 55%','Seekh kebabs on a brass rimmed tray'],
-      ['--img-puri','Pani puri','center 65%','Pani puri shot with a spiced drink'],
       ['--img-hex','Grilled fish','center 70%','Grilled fish in a hexagonal dish with vegetables']
     ];
     function shuffle(a){ for(var i=a.length-1;i>0;i--){ var j=Math.floor(Math.random()*(i+1)), t=a[i]; a[i]=a[j]; a[j]=t; } return a; }
     function img(ph,k){ ph.style.backgroundImage='var('+POOL[k][0]+')'; ph.style.backgroundPosition=POOL[k][2]; }
     function meta(t,k,fade){
       t.setAttribute('aria-label',POOL[k][3]);
+      t.setAttribute('data-dish',POOL[k][4]||'');
       t.style.backgroundImage='var('+POOL[k][0]+')';
       var sp=t.querySelector('span'); if(!sp) return;
       if(!fade){ sp.textContent=POOL[k][1]; t.dispatchEvent(new Event('galfit')); return; }
@@ -1590,7 +1607,7 @@ img.venue{width:100%; height:100%; object-fit:cover; object-position:center 40%;
 @media(min-width:701px) and (max-height:760px){ .hero .sl{margin:1rem auto 1.3rem} .sl-h{font-size:clamp(1.7rem,5vh,2.3rem)} }
 </style>
 <style>
-:root{--img-pina:url(images/pina-colada.webp);--img-paneer:url(images/paneer-steak-masala.webp);--img-shorba:url(images/pine-nut-shorba.webp);--img-goan:url(images/goan-branzino.webp);--img-broc:url(https://brown-mandrill-915798.hostingersite.com/images/ember-tandoor-broccoli.png);--img-korma:url(images/spring-chicken-korma.webp);--img-burrata:url(images/saag-burrata.webp);--img-choco:url(images/chocomosa.webp);}
+:root{--img-quinoa:url(images/quinoa-curd-rice.webp);--img-moilee:url(images/mushroom-chestnut-moilee.webp);--img-prawns:url(images/peri-peri-prawns.webp);--img-puri2:url(images/panipuri-quart.webp);--img-pina:url(images/pina-colada.webp);--img-paneer:url(images/paneer-steak-masala.webp);--img-shorba:url(images/pine-nut-shorba.webp);--img-goan:url(images/goan-branzino.webp);--img-broc:url(https://brown-mandrill-915798.hostingersite.com/images/ember-tandoor-broccoli.png);--img-korma:url(images/spring-chicken-korma.webp);--img-burrata:url(images/saag-burrata.webp);--img-choco:url(images/chocomosa.webp);}
 /* soft-launch preview additions */
 .tabsel{display:none}
 @media(max-width:700px){
@@ -1651,5 +1668,14 @@ main>section#promise[id]{justify-content:center}
 #menu .dishes .cat:first-child{margin-top:.4rem!important}
 @media(max-width:700px){ #menu .dishes .cat{font-size:.9rem!important; letter-spacing:.34em!important; margin:2.4rem 0 .5rem!important} }
 #menu .dish p:empty{display:none}
+#menu .dish h3 .ph-btn{display:inline-flex; align-items:center; gap:.35rem; margin-left:.7rem; padding:.22rem .6rem .22rem .5rem; border:1px solid rgba(201,164,92,.4); border-radius:999px; background:transparent; color:var(--gold); font:400 .6rem var(--sans); letter-spacing:.18em; text-transform:uppercase; vertical-align:.15em; cursor:pointer; transition:background .2s,color .2s,border-color .2s}
+#menu .dish h3 .ph-btn:hover,#menu .dish h3 .ph-btn:focus-visible{background:rgba(201,164,92,.14); border-color:var(--gold); color:var(--gold2,var(--gold)); outline:none}
+@media(max-width:700px){ #menu .dish h3 .ph-btn span{display:none} #menu .dish h3 .ph-btn{padding:.3rem .45rem; margin-left:.5rem} }
+@keyframes dishhl{0%{background:rgba(201,164,92,.22)}100%{background:transparent}}
+#menu .dish.hl{animation:dishhl 2.4s ease-out; border-radius:8px}
+.lb .lbc a.lbm{display:inline-block; margin-left:1.2rem; padding-bottom:.2rem; color:var(--gold); text-decoration:none; border-bottom:1px solid rgba(201,164,92,.55)}
+.lb .lbc a.lbm:hover{color:var(--gold2,var(--gold)); border-color:var(--gold)}
+@media(max-width:700px){ .lb .lbc a.lbm{display:block; margin:.7rem auto 0; width:max-content} }
+.lb.single .lbp,.lb.single .lbn{display:none}
 </style>
 </body></html>
