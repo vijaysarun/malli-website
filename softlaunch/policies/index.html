@@ -88,10 +88,38 @@ footer a{border:0}
 @media(prefers-reduced-motion:reduce){ html{scroll-behavior:auto} }
 .hero::before,.hero::after{content:none!important}
 .hero{min-height:clamp(340px,48vh,480px)}
+/* phone: three-line menu */
+.mburg{display:none}
+.mnav{display:none}
+@media(max-width:700px){
+  .mburg{display:flex; position:absolute; right:14px; top:50%; transform:translateY(-50%); width:44px; height:44px; flex-direction:column; align-items:center; justify-content:center; gap:6px; background:none; border:0; padding:0; cursor:pointer; z-index:3; -webkit-tap-highlight-color:transparent}
+  .mburg i{display:block; width:22px; height:1.5px; background:#c9a45c; border-radius:2px; transition:transform .35s ease, opacity .25s ease}
+  .mburg i:nth-child(2){width:16px; align-self:center}
+  body.mopen .mburg i:nth-child(1){transform:translateY(7.5px) rotate(45deg)}
+  body.mopen .mburg i:nth-child(2){opacity:0}
+  body.mopen .mburg i:nth-child(3){transform:translateY(-7.5px) rotate(-45deg)}
+  .mnav{display:flex; position:fixed; inset:0; z-index:9998; flex-direction:column; align-items:center; justify-content:center; gap:2.2rem; padding:6rem 24px 3rem; background:radial-gradient(ellipse 80% 60% at 50% 35%,rgba(110,26,50,.55),transparent 70%),#1e0810; opacity:0; visibility:hidden; transition:opacity .4s ease, visibility .4s}
+  body.mopen .mnav{opacity:1; visibility:visible}
+  body.mopen{overflow:hidden}
+  .mnav ul{list-style:none; margin:0; padding:0; display:flex; flex-direction:column; align-items:center; gap:1.35rem}
+  .mnav li{opacity:0; transform:translateY(10px); transition:opacity .45s ease, transform .45s ease}
+  body.mopen .mnav li{opacity:1; transform:none}
+  .mnav a.ml{font:400 1.35rem/1 'Marcellus','Cormorant Garamond',Georgia,serif; letter-spacing:.2em; text-transform:uppercase; color:#f4ead8; text-decoration:none; padding-bottom:.35rem; border-bottom:1px solid transparent}
+  .mnav a.ml.on{color:#e5cc98; border-color:#c9a45c}
+  .mnav .morn{display:flex; align-items:center; gap:.8rem} .mnav .morn i{width:3.5rem; height:1px; background:linear-gradient(90deg,transparent,#c9a45c)} .mnav .morn i:last-child{background:linear-gradient(270deg,transparent,#c9a45c)} .mnav .morn b{width:6px; height:6px; border:1px solid #c9a45c; transform:rotate(45deg)}
+  .mnav .mres{display:inline-flex; padding:1rem 2.2rem; border-radius:999px; background:linear-gradient(135deg,#e5cc98,#b98f45); color:#2a0b15; font:500 .7rem 'Jost',sans-serif; letter-spacing:.24em; text-transform:uppercase; text-decoration:none}
+  .mnav .minfo{font:300 .78rem/1.7 'Jost',sans-serif; letter-spacing:.06em; color:rgba(244,234,216,.6); text-align:center}
+  .mnav .minfo a{color:#e5cc98; text-decoration:none}
+}
+@media(max-width:700px){
+  .top{justify-content:center}
+  .top .cta,.top a.reserve,.top>a[href*="opentable"]{display:none!important}
+}
+@media(max-width:700px){ body.mopen .top{z-index:9999!important; background:transparent!important; border-color:transparent!important} body.mopen .top::before{opacity:0} }
 </style>
 </head>
 <body>
-<header class="top" id="top">
+<header class="top" id="top" data-mnav-host='[["Home", "../#home", "home"], ["Spaces", "../#spaces", "spaces"], ["Menu", "../#menu", "menu"], ["Events", "../#events", "events"], ["Gallery", "../#gallery", "gallery"], ["Contact", "../#contact", "contact"], ["Policies", "./", "policies"]]' data-mnav-res="https://www.opentable.com/r/malli-indian-restaurant-reservations-holly-springs?restref=1567948&amp;lang=en-US&amp;ot_source=Restaurant%20website" data-mnav-cur="policies">
   <a href="../" aria-label="Malli home"><span class="logo" role="img" aria-label="Malli"></span></a>
   <nav aria-label="Main"><a href="../#home">Home</a><a href="../#spaces">Spaces</a><a href="../#menu">Menu</a><a href="../#events">Events</a><a href="../#gallery">Gallery</a><a href="../#contact">Contact</a><a class="on" href="./" aria-current="page">Policies</a></nav>
   <a class="res" href="https://www.opentable.com/r/malli-indian-restaurant-reservations-holly-springs?restref=1567948&amp;lang=en-US&amp;ot_source=Restaurant%20website" target="_blank" rel="noopener">Reserve a Table</a>
@@ -212,6 +240,24 @@ footer a{border:0}
   var links={}; [].forEach.call(document.querySelectorAll('.toc a'),function(a){ links[a.getAttribute('href').slice(1)]=a; });
   var io=new IntersectionObserver(function(es){ es.forEach(function(e){ if(e.isIntersecting){ for(var k in links) links[k].classList.remove('on'); var a=links[e.target.id]; if(a){ a.classList.add('on'); if(a.scrollIntoView && innerWidth<=900) a.parentNode.parentNode.scrollTo({left:a.offsetLeft-16,behavior:'smooth'}); } } }); },{rootMargin:'-40% 0px -55% 0px'});
   [].forEach.call(document.querySelectorAll('article section'),function(s){ io.observe(s); });
+})();
+</script>
+<script>
+(function(){
+  var nav=document.querySelector('[data-mnav-host]'); if(!nav) return;
+  var links=JSON.parse(nav.getAttribute('data-mnav-host')), res=nav.getAttribute('data-mnav-res'), cur=nav.getAttribute('data-mnav-cur')||'';
+  var b=document.createElement('button'); b.type='button'; b.className='mburg'; b.setAttribute('aria-label','Open menu'); b.setAttribute('aria-expanded','false'); b.setAttribute('aria-controls','mnav'); b.innerHTML='<i></i><i></i><i></i>';
+  nav.appendChild(b);
+  var m=document.createElement('div'); m.className='mnav'; m.id='mnav'; m.setAttribute('role','dialog'); m.setAttribute('aria-modal','true'); m.setAttribute('aria-label','Menu');
+  var h='<ul>'; links.forEach(function(l,i){ h+='<li style="transition-delay:'+(60+i*45)+'ms"><a class="ml" data-k="'+l[2]+'" href="'+l[1]+'">'+l[0]+'</a></li>'; }); h+='</ul>';
+  h+='<div class="morn" aria-hidden="true"><i></i><b></b><i></i></div><a class="mres" href="'+res+'" target="_blank" rel="noopener">Reserve a Table</a>';
+  h+='<p class="minfo">131 Oakview Commons Drive, Suite 109<br>Holly Springs, NC 27540<br><a href="tel:+19196500060">(919) 650-0060</a></p>';
+  m.innerHTML=h; document.body.appendChild(m);
+  function mark(){ var k=cur||(location.hash||'#home').slice(1); [].forEach.call(m.querySelectorAll('a.ml'),function(a){ a.classList.toggle('on',a.getAttribute('data-k')===k); }); }
+  function set(o){ document.body.classList.toggle('mopen',o); b.setAttribute('aria-expanded',o); b.setAttribute('aria-label',o?'Close menu':'Open menu'); if(o) mark(); }
+  b.addEventListener('click',function(){ set(!document.body.classList.contains('mopen')); });
+  m.addEventListener('click',function(e){ if(e.target.closest('a')) set(false); else if(e.target===m) set(false); });
+  document.addEventListener('keydown',function(e){ if(e.key==='Escape') set(false); });
 })();
 </script>
 </body>
