@@ -552,6 +552,12 @@ html{background:#0d1118; color-scheme:dark}
 <section class="promise" id="promise">
         <span class="eyebrow">The Malli promise</span>
   <p>A place where every <b>dish</b> has a story, every <b>cocktail</b> has a personality, and every <b>visit</b> creates a memory.</p>
+  <div class="pr-orn" aria-hidden="true"><i></i><b></b><i></i></div>
+  <ul class="pr-toc">
+    <li><span class="pr-k">The Dish</span><h3>Familiar flavors, newly composed</h3><p>Regional Indian classics, reimagined with seasonal Carolina produce.</p><a href="#menu">View the menu</a></li>
+    <li><span class="pr-k">The Cocktail</span><h3>Every pour, a personality</h3><p>Spice, garden and story, poured to match every course.</p><a href="#gallery">See the gallery</a></li>
+    <li><span class="pr-k">The Visit</span><h3>Spaces to dine and gather</h3><p>From an intimate dinner to a celebration in Magnolia or Gardenia.</p><a href="#spaces">Explore our spaces</a></li>
+  </ul>
 </section>
 
 <section class="light" id="story">
@@ -1614,5 +1620,32 @@ img.venue{width:100%; height:100%; object-fit:cover; object-position:center 40%;
 #menu .tabs,#menu .tabsel,#menu .legend,#menu .note{text-align:center}
 #menu .tabs{justify-content:center}
 #menu .head{text-align:center; align-self:center}
+
+main>section#promise[id]{justify-content:center}
+#promise .pr-orn{display:flex; align-items:center; justify-content:center; gap:.8rem; margin:2.6rem auto 2.4rem}
+#promise .pr-orn i{width:4.5rem; height:1px; background:linear-gradient(90deg,transparent,var(--gold))}
+#promise .pr-orn i:last-child{background:linear-gradient(270deg,transparent,var(--gold))}
+#promise .pr-orn b{width:6px; height:6px; transform:rotate(45deg); border:1px solid var(--gold)}
+#promise .pr-toc{list-style:none; margin:0 auto; padding:0; display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); width:100%; max-width:62rem; text-align:center}
+#promise .pr-toc li{padding:.4rem clamp(1rem,3vw,2.6rem); border-left:1px solid rgba(201,164,92,.22); display:flex; flex-direction:column; align-items:center; gap:.7rem}
+#promise .pr-toc li:first-child{border-left:0}
+#promise .pr-k{font:500 .6rem var(--sans); letter-spacing:.34em; text-transform:uppercase; color:var(--gold)}
+#promise .pr-toc h3{font:400 italic clamp(1.25rem,1.9vw,1.6rem)/1.25 var(--serif); color:var(--fg); margin:0}
+#promise .pr-toc p{font:300 .82rem/1.7 var(--sans); color:var(--fg-dim); margin:0; max-width:17rem; text-shadow:none}
+#promise .pr-toc p b{color:inherit}
+#promise .pr-toc a{margin-top:.3rem; font:400 .6rem var(--sans); letter-spacing:.24em; text-transform:uppercase; color:var(--gold-soft,var(--gold)); text-decoration:none; padding-bottom:.25rem; border-bottom:1px solid rgba(201,164,92,.45); transition:color .2s,border-color .2s}
+#promise .pr-toc a:hover{color:var(--gold); border-color:var(--gold)}
+@media(max-width:700px){
+  main>section#promise[id]{justify-content:flex-start}
+  #promise .pr-orn{margin:1.6rem auto 1.4rem}
+  #promise .pr-toc{grid-template-columns:minmax(0,1fr); gap:0}
+  #promise .pr-toc li{border-left:0; border-top:1px solid rgba(201,164,92,.18); padding:1.2rem .5rem; gap:.45rem}
+  #promise .pr-toc li:first-child{border-top:0; padding-top:.2rem}
+}
+/* menu section headers */
+#menu .dishes .cat{font:500 clamp(.95rem,1.3vw,1.1rem)/1 var(--sans)!important; font-style:normal!important; letter-spacing:.42em!important; text-transform:uppercase!important; color:var(--gold)!important; padding:1.05rem 0 1.05rem .42em!important; margin:3rem 0 .8rem!important; background:linear-gradient(90deg,transparent,rgba(201,164,92,.10) 20%,rgba(201,164,92,.10) 80%,transparent); border-top:1px solid rgba(201,164,92,.32)!important; border-bottom:1px solid rgba(201,164,92,.32)!important; border-image:linear-gradient(90deg,transparent,rgba(201,164,92,.5),transparent) 1!important}
+#menu .dishes .cat::before,#menu .dishes .cat::after{content:none!important}
+#menu .dishes .cat:first-child{margin-top:.4rem!important}
+@media(max-width:700px){ #menu .dishes .cat{font-size:.9rem!important; letter-spacing:.34em!important; margin:2.4rem 0 .5rem!important} }
 </style>
 </body></html>
